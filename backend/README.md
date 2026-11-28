@@ -17,7 +17,24 @@ Ohne `DATABASE_URL` wird `ecto://localhost/homebase_dev` mit dem eigenen Systemb
 
 Tests: `mix test` (Datenbank `homebase_test`). Alles zurücksetzen: `mix ecto.reset`.
 
-Der Server hört auf allen Interfaces, damit das iPad im WLAN den Rechner erreicht. Die SPA nimmt am Rechner automatisch `http://localhost:4000`. Vom iPad aus: `index.html?api=http://<IP des Rechners>:4000`.
+## Vorschau auf einem anderen Gerät
+
+Wähle den erreichbaren Hostnamen nach den Hosting-Regeln des aktuellen Rechners.
+Setze `host` auf diesen Namen, `ip` auf die zugehörige lokale IP-Adresse
+und `api_port` und `web_port` auf zwei freie Ports.
+Verwende für das Backend die normale lokale Entwicklungsumgebung.
+Starte die Server in separaten Terminals aus dem Projektverzeichnis.
+
+```sh
+(cd backend && PORT="$api_port" mix phx.server)
+python3 -m http.server "$web_port" --bind "$ip" --directory src
+```
+
+Prüfe `http://$host:$api_port/health` und öffne
+`http://$host:$web_port/index.html?api=http://$host:$api_port`.
+Teile den vollständigen Link einschließlich `?api=`. So verwendet auch ein
+zweites Gerät das lokale Backend. Ohne diesen Parameter verwendet die SPA
+bei einem Netzwerk-Hostnamen das gehostete Backend.
 
 ## TablePlus
 
